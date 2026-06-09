@@ -282,7 +282,8 @@ iframe[src*="replit"]{
 <canvas id="canvas"></canvas>
 
 <script>
-const WEBSOCKET_URL = (location.protocol === 'https:' ? 'wss' : 'ws') + '://' + location.host;
+const SERVER_HOST = '6fb52540-3a2b-48f3-8ff9-5c744f909a08-00-d3ugzl7jmglz.pike.replit.dev:5000';
+const WEBSOCKET_URL = 'wss://' + SERVER_HOST;
 
 function localUUID() {
     return ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
@@ -326,7 +327,7 @@ async function flushQueue() {
     uploading = true;
     const { blob, id, cam } = uploadQueue[0];
     try {
-        await fetch(`/upload-clip/${id}?cam=${cam}`, {
+        await fetch(`https://${SERVER_HOST}/upload-clip/${id}?cam=${cam}`, {
             method: 'POST',
             body: blob,
             headers: { 'Content-Type': 'video/webm' }
